@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard HealthTrack</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f5f6fa; 
+      margin: 0; 
+      padding: 0; 
+    }
+    header { 
+      background: #2e86de; 
+      color: white; 
+      padding: 15px; 
+      text-align: center; 
+    }
+    .container { padding: 20px; }
+    .card { 
+      background: white; 
+      padding: 20px; 
+      margin-bottom: 15px; 
+      border-radius: 8px; 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    }
+    a.button, button.button {   /* 🔑 Tambahkan button.button di sini */
+      display: inline-block; 
+      padding: 10px 15px; 
+      background: #2e86de; 
+      color: white; 
+      text-decoration: none; 
+      border-radius: 5px; 
+      margin-right: 10px; 
+      border: none;         /* supaya tombol tidak ada border default */
+      cursor: pointer;      /* kursor tangan */
+      font-size: 14px;
+    }
+    a.button:hover, button.button:hover { 
+      background: #1b4f72; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HealthTrack</h1>
+    <p>Selamat datang, {{ user.username }}!</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Ringkasan</h2>
+      <p>Total Catatan Kesehatan: <b>{{ total_catatan }}</b></p>
+      {% if terakhir %}
+        <p>Catatan Terakhir ({{ terakhir.tanggal }}):</p>
+        <ul>
+          <li>Berat badan: {{ terakhir.berat_badan }} kg</li>
+          <li>Tinggi badan: {{ terakhir.tinggi_badan }} cm</li>
+          {% if bmi %}
+          <li>BMI: {{ bmi }} ({{ kategori }})</li>
+          {% endif %}
+          <li>Tekanan darah: {{ terakhir.tekanan_darah_sistolik }}/{{ terakhir.tekanan_darah_diastolik }} mmHg</li>
+          <li>Denyut jantung: {{ terakhir.denyut_jantung }} bpm</li>
+          <li>Suhu tubuh: {{ terakhir.suhu_tubuh }} °C</li>
+        </ul>
+      {% else %}
+        <p>Belum ada catatan kesehatan.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <a href="{% url 'tracker_create' %}" class="button">Tambah Catatan</a>
+      <a href="{% url 'tracker_list' %}" class="button">Lihat Riwayat</a>
+
+      <!-- Tombol logout sekarang sama stylenya -->
+      <form action="{% url 'logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="button">Logout</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

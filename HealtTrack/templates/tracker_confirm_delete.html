@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hapus Data Tracker</title>
+</head>
+<body>
+    <h1>Hapus Data</h1>
+    <p>Apakah Anda yakin ingin menghapus data tracker tanggal {{ tracker.date }}?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ya, hapus</button>
+    </form>
+
+    <a href="{% url 'tracker_list' %}">Batal</a>
+</body>
+</html>
